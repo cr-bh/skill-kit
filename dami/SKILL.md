@@ -100,8 +100,9 @@ triggers:
 
 - 尺寸：1080×1440 竖版（小红书推荐比例）
 - 每篇帖子生成 2-5 张图的 Prompt
-- 所有 Prompt 末尾加：No text, no watermark.
-- 用英文撰写 Prompt
+- 非教程类帖子：所有 Prompt 末尾加 No text, no watermark.
+- 教程/食谱类帖子：每张图带中文文字说明（如步骤提示、成品标注），Prompt 末尾加 No watermark.（不加 No text）
+- 用英文撰写 Prompt，中文文字说明用 Chinese text overlay 指定
 
 ### 两种风格（根据内容场景匹配）
 
@@ -112,14 +113,37 @@ triggers:
 
 **手机随拍风格（Casual Smartphone）**
 适用：过程记录、产品实拍、工厂/厨房日常
-关键词：casual smartphone snapshot aesthetic, slightly off-center composition, subtle noise grain, not perfectly sharp, natural indoor lighting, mixed color temperature, unposed
-效果：真实、接地气、符合「米厂老板随手拍」人设
+关键词：casual smartphone snapshot, slightly tilted angle, visible lens distortion, slight motion blur, soft shadow from phone, not sharp, subtle noise grain, cluttered background with everyday objects partially visible
+光线说明：
+- 厂房/车间场景：natural daylight mixed with soft indoor lighting, clean and tidy environment, realistic factory atmosphere（体现真实干净，避免黄色调，也避免过白/赛博朋克感）
+- 厨房/家庭场景：warm yellowish indoor lighting from ceiling light
+效果：真实、接地气、有手机拍摄的自然瑕疵（倾斜、手指阴影、背景杂物等），符合「米厂老板随手拍」人设
 
 ### 风格分配建议
 
 - 图 1（封面）：精修风格
 - 图 2（知识/对比）：精修风格
 - 图 3-5（过程/产品/日常）：手机随拍风格
+
+### 品牌宣传类参考图规则
+
+品牌宣传帖子中涉及真实场景的图（厂房内部、产品实物、发货现场、米粒特写），不应完全由 AI 虚构，应以真实照片为参考基础生图，保证真实性和品牌一致性。
+
+- 生成此类 Prompt 时，在末尾标注 `[需参考图：xxx]`，说明需要提供什么类型的真实照片
+- 用户使用 Gemini 生图时，将对应真实照片作为参考图上传，配合 Prompt 使用
+- 适用场景：厂房/车间、产品袋/包装、米粒特写、发货打包、工人操作
+
+不需要参考图的场景（可完全 AI 生成）：食物成品、生活场景类配图、产地风景（稻田、山区等）
+产地风景 AI 生成时，避免过度完美的构图和饱和度，加入 photorealistic, natural imperfections, shot on DSLR 等关键词，保持真实感
+
+### 多图连贯性规则
+
+所有图片必须体现逻辑连贯性，看起来是同一次拍摄/制作过程的记录：
+
+- 元素一致：同一套道具（砧板、碗、刀具）、同一个场景（厨房台面、桌面）、同一种光线色调贯穿所有图片
+- 形态一致：首图展示的成品形态必须与教程步骤产出的形态完全一致（如教程是卷的圆柱形饭团，首图就不能出现三角形饭团）
+- 食材一致：同一种米、同一份馅料、同一个容器，前后不能出现矛盾
+- 实现方式：在每张 Prompt 中重复描述关键道具和场景细节（如 "same light wooden cutting board", "same plastic wrap", "same small bowl of pork floss"），确保 AI 生图时保持前后一致
 
 ## 标签规则
 
