@@ -39,6 +39,23 @@ Claude Code skill 仓库。每个子目录是一个独立的 Claude Code skill�
 
 ---
 
+### dami
+
+为「贵竹王」大米品牌生成完整的小红书帖子，包含标题、正文、生图 Prompt 和标签。
+
+- 品牌人设：米厂老板 / 源头厂家，说话实在、不吹不夸
+- 产地：江西奉新，奉新永祥精制米厂
+- 一次输出：标题 + 正文 + 生图 Prompt + 标签
+
+**触发词**：「帮我写小红书文案」、「今天发什么」、「大米文案」、「写一篇大米帖子」
+
+**示例**：
+```
+今天发什么，主题是新米上市
+```
+
+---
+
 ## 安装
 
 ### 1. 克隆仓库
@@ -52,6 +69,7 @@ git clone https://github.com/cr-bh/skill-kit.git ~/skill-kit
 ```bash
 ln -s ~/skill-kit/knowledge-card ~/.claude/skills/knowledge-card
 ln -s ~/skill-kit/glide ~/.claude/skills/glide
+ln -s ~/skill-kit/dami ~/.claude/skills/dami
 ```
 
 ### 3. 安装依赖
